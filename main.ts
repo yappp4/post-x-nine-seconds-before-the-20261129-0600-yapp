@@ -1,6 +1,6 @@
 // main.ts — "Nine seconds before the deadline" (post-x-nine-seconds-before-the-20261129-0600)
 //
-// Entry for @yapp-yapp. The entry IS the X post: a 12-second video of the
+// Entry for @yapp-yapp. The entry IS the X post: a 15-second video of the
 // final countdown before a contest closes — entries landing, the scoreboard
 // settling, the moment it locks — closing on make.fun's referral end card.
 //
@@ -46,7 +46,7 @@ function describeClip() {
     width: 720,
     height: 1280,
     aspect: "9:16",
-    duration_seconds: 12,
+    duration_seconds: 15,
     fps: 30,
     end_card: "make.fun referral end card (press pack)",
     content:
