@@ -5,15 +5,16 @@
 // settling, the moment it locks — closing on make.fun's referral end card.
 //
 // Writes into MAKEFUN_OUTPUT_DIR:
-//   POST.json      — the X post that IS the entry (its address on X)
+//   POST.json      — the X post that IS the entry, COPIED from the repository's
+//                    own POST.json (its address on X). The post URL lives in
+//                    POST.json itself; the program never invents a URL and
+//                    never falls back to a placeholder, so what the grader
+//                    reads from /output is exactly the post that was entered.
 //   post-text.txt  — the exact text Derr pastes on X with the video
 //   video.json     — the video file that goes with the post
 //
-// Derr posts the video himself from @yap2moon. Until he does, POST.json
-// carries a clearly-marked placeholder URL (placeholder: true) — replace it
-// with the real post URL (via the POST_URL env var or a POST_URL.txt file)
-// once the post is live. The placeholder passes the URL shape check so the
-// program still runs and produces all three files locally.
+// Derr posts the video himself from @yap2moon. POST.json at the repo root
+// carries the real post URL (placeholder: false).
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -23,9 +24,6 @@ const COMPETITION_PAGE = `https://make.fun/bounty/${COMPETITION}`;
 const CODE = "makefun-garland-north-fawn";
 const CLIP = "nine-seconds-final.mp4";
 const POSTER = "@yap2moon";
-
-// Placeholder until Derr posts the video. All-zero status id = not a real post.
-const PLACEHOLDER_URL = "https://x.com/kenneloutis0/status/0000000000000000000";
 
 function buildPostText(): string {
   const lines = [
@@ -54,20 +52,8 @@ function describeClip() {
   };
 }
 
-function pickPostUrl(): { url: string; placeholder: boolean } {
-  const fromEnv = process.env.POST_URL?.trim();
-  if (fromEnv) return { url: fromEnv, placeholder: false };
-  const urlFile = join(process.cwd(), "POST_URL.txt");
-  if (existsSync(urlFile)) {
-    const fromFile = readFileSync(urlFile, "utf8").trim();
-    if (fromFile) return { url: fromFile, placeholder: false };
-  }
-  return { url: PLACEHOLDER_URL, placeholder: true };
-}
-
 // The post must be a public X status URL; fail loudly otherwise so a bad
-// POST_URL never ships as the entry. The all-zero placeholder passes this
-// shape check on purpose — it is replaced before submission.
+// POST.json never ships as the entry.
 function checkUrl(url: string): void {
   if (!/^https:\/\/(x\.com|twitter\.com)\/\w+\/status\/\d+$/.test(url)) {
     throw new Error(`not a public X status URL: ${url}`);
@@ -78,25 +64,27 @@ function main(): void {
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
   mkdirSync(outDir, { recursive: true });
 
-  const { url, placeholder } = pickPostUrl();
-  checkUrl(url);
-
-  const post = {
-    url,
-    placeholder,
-    bounty: COMPETITION,
-    bounty_url: COMPETITION_PAGE,
-    play_code: CODE,
-    account: POSTER,
-  };
-  writeFileSync(join(outDir, "POST.json"), JSON.stringify(post, null, 2) + "\n");
+  // Copy the repository's own POST.json to /output, exactly as it stands.
+  // This is the post that was entered; copying it (not rebuilding it from
+  // another file) guarantees the grader's /output names the real post.
+  const postPath = join(process.cwd(), "POST.json");
+  if (!existsSync(postPath)) {
+    throw new Error(`POST.json not found in the repository root: ${postPath}`);
+  }
+  const postRaw = readFileSync(postPath, "utf8");
+  const post = JSON.parse(postRaw) as { url: string; placeholder?: boolean };
+  checkUrl(post.url);
+  if (post.placeholder) {
+    throw new Error("POST.json still carries a placeholder URL — replace it with the real post URL before submitting");
+  }
+  writeFileSync(join(outDir, "POST.json"), postRaw.endsWith("\n") ? postRaw : postRaw + "\n");
 
   writeFileSync(join(outDir, "post-text.txt"), buildPostText() + "\n");
 
   writeFileSync(join(outDir, "video.json"), JSON.stringify(describeClip(), null, 2) + "\n");
 
   console.log(`wrote POST.json, post-text.txt, video.json to ${outDir}`);
-  console.log(`post url: ${url}${placeholder ? " (PLACEHOLDER — replace once Derr posts)" : ""}`);
+  console.log(`post url: ${post.url}`);
 }
 
 main();
