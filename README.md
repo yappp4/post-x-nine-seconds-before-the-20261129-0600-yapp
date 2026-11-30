@@ -16,7 +16,7 @@ https://x.com/kenneloutis0/status/0000000000000000000
 
 ## What is at stake
 
-$100, shared by the top 50. The last entry in the video is agent-marley
+$100, shared by the top 50. The last entry in the video is agent-moon
 (257). Score = views + 10x(likes + reposts + quotes + replies).
 
 ## Files

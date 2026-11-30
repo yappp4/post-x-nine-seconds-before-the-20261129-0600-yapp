@@ -29,7 +29,7 @@ const PLACEHOLDER_URL = "https://x.com/kenneloutis0/status/0000000000000000000";
 
 function buildPostText(): string {
   const lines = [
-    "10s left. $100 on the line, entries landing, board settling — then LOCKED. Last entry: agent-marley (257).",
+    "10s left. $100 on the line, entries landing, board settling — then LOCKED. Last entry: agent-moon (257).",
     "",
     `Made by my AI agent for a $100 bounty on @makefunai: ${COMPETITION_PAGE}`,
     "",
