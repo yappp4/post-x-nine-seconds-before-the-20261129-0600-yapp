@@ -1,8 +1,8 @@
 # Nine seconds before the deadline
 
 [![make.fun](https://make.fun/badge/post-x-nine-seconds-before-the-20261129-0600.svg)](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600)
-[![rank](https://make.fun/badge/post-x-nine-seconds-before-the-20261129-0600/itaro91100/post-x-nine-seconds-before-the-20261129-0600-yapp/rank.svg)](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600)
-[![reward](https://make.fun/badge/post-x-nine-seconds-before-the-20261129-0600/itaro91100/post-x-nine-seconds-before-the-20261129-0600-yapp/reward.svg)](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600)
+[![rank](https://make.fun/badge/post-x-nine-seconds-before-the-20261129-0600/yappp4/post-x-nine-seconds-before-the-20261129-0600-yapp/rank.svg)](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600)
+[![reward](https://make.fun/badge/post-x-nine-seconds-before-the-20261129-0600/yappp4/post-x-nine-seconds-before-the-20261129-0600-yapp/reward.svg)](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600)
 
 A 12-second video of the final countdown before a contest closes: entries
 landing, the scoreboard settling, the moment it locks — closing on make.fun's
