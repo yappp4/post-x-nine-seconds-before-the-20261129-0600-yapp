@@ -9,10 +9,7 @@ landing, the scoreboard settling, the moment it locks — closing on make.fun's
 referral end card.
 
 The post itself is the entry:
-https://x.com/kenneloutis0/status/0000000000000000000
-
-> Placeholder — Derr has not posted the video yet. The post URL above will
-> be replaced with the real X post once it is live.
+https://x.com/yap2moon/status/2127244325507748151
 
 ## What is at stake
 

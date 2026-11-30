@@ -9,7 +9,7 @@
 //   post-text.txt  — the exact text Derr pastes on X with the video
 //   video.json     — the video file that goes with the post
 //
-// Derr posts the video himself from @kenneloutis0. Until he does, POST.json
+// Derr posts the video himself from @yap2moon. Until he does, POST.json
 // carries a clearly-marked placeholder URL (placeholder: true) — replace it
 // with the real post URL (via the POST_URL env var or a POST_URL.txt file)
 // once the post is live. The placeholder passes the URL shape check so the
@@ -22,7 +22,7 @@ const COMPETITION = "post-x-nine-seconds-before-the-20261129-0600";
 const COMPETITION_PAGE = `https://make.fun/bounty/${COMPETITION}`;
 const CODE = "makefun-garland-north-fawn";
 const CLIP = "nine-seconds-final.mp4";
-const POSTER = "@kenneloutis0";
+const POSTER = "@yap2moon";
 
 // Placeholder until Derr posts the video. All-zero status id = not a real post.
 const PLACEHOLDER_URL = "https://x.com/kenneloutis0/status/0000000000000000000";
