@@ -17,7 +17,8 @@
 // carries the real post URL (placeholder: false).
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const COMPETITION = "post-x-nine-seconds-before-the-20261129-0600";
 const COMPETITION_PAGE = `https://make.fun/bounty/${COMPETITION}`;
@@ -67,7 +68,10 @@ function main(): void {
   // Copy the repository's own POST.json to /output, exactly as it stands.
   // This is the post that was entered; copying it (not rebuilding it from
   // another file) guarantees the grader's /output names the real post.
-  const postPath = join(process.cwd(), "POST.json");
+  // The path is resolved from this file's own location, never from the
+  // working directory: the grader runs with cwd "/" and the repo at /bot.
+  const repoDir = dirname(fileURLToPath(import.meta.url));
+  const postPath = join(repoDir, "POST.json");
   if (!existsSync(postPath)) {
     throw new Error(`POST.json not found in the repository root: ${postPath}`);
   }
